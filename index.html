@@ -1,0 +1,2729 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romance, Drama, Action & Paranormal Books Game Generator</title>
+  <style>
+    :root{
+      --bg-1:#0b1020;
+      --bg-2:#161b33;
+      --bg-3:#291c46;
+      --card:rgba(255,255,255,.12);
+      --card-strong:rgba(255,255,255,.18);
+      --stroke:rgba(255,255,255,.18);
+      --text:#f6f7fb;
+      --muted:#c9cce3;
+      --accent:#ff4fa3;
+      --accent-2:#7c6cff;
+      --accent-3:#4fd1ff;
+      --success:#37d67a;
+      --warning:#ffbe3d;
+      --danger:#ff5d73;
+      --shadow:0 20px 45px rgba(0,0,0,.35);
+      --radius:24px;
+      --radius-sm:16px;
+      --blur:18px;
+      --max:1280px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:
+      radial-gradient(circle at top left, rgba(124,108,255,.25), transparent 30%),
+      radial-gradient(circle at top right, rgba(255,79,163,.18), transparent 25%),
+      radial-gradient(circle at bottom left, rgba(79,209,255,.18), transparent 30%),
+      linear-gradient(135deg,var(--bg-1),var(--bg-2),var(--bg-3));
+      color:var(--text);min-height:100vh;overflow-x:hidden}
+
+    body::before, body::after{
+      content:"";
+      position:fixed;
+      inset:auto;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      filter:blur(60px);
+      opacity:.35;
+      pointer-events:none;
+      z-index:0;
+      animation: floatBlob 12s ease-in-out infinite;
+    }
+    body::before{
+      top:80px; left:-80px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    }
+    body::after{
+      right:-80px; bottom:50px;
+      background:linear-gradient(135deg,var(--accent-3),var(--accent-2));
+      animation-delay:-4s;
+    }
+
+    @keyframes floatBlob{
+      0%,100%{transform:translateY(0) translateX(0) scale(1)}
+      50%{transform:translateY(-25px) translateX(20px) scale(1.08)}
+    }
+
+    .app{
+      position:relative;
+      z-index:1;
+      width:min(100%,var(--max));
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .hidden{display:none !important}
+    .screen{
+      animation:fadeUp .45s ease both;
+      min-height:calc(100vh - 48px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(16px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .glass{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      backdrop-filter:blur(var(--blur));
+      -webkit-backdrop-filter:blur(var(--blur));
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .hero-left,
+    .hero-right,
+    .panel{
+      padding:28px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      font-size:.9rem;
+      letter-spacing:.03em;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-size:clamp(2rem,5vw,4rem);
+      line-height:1.02;
+      margin:0 0 14px;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg,#fff, #ffd7eb 40%, #c3bcff 70%, #a8efff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .subtitle{
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.6;
+      max-width:60ch;
+      margin-bottom:24px;
+    }
+
+    .hero-stats{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:20px 0 28px;
+    }
+
+    .stat-chip{
+      padding:12px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+      font-weight:700;
+      color:#fff;
+    }
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:8px;
+    }
+
+    button, .fake-btn, select, input, textarea{
+      font:inherit;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      border-radius:18px;
+      padding:14px 20px;
+      cursor:pointer;
+      font-weight:800;
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease, background .18s ease;
+      box-shadow:0 10px 24px rgba(0,0,0,.25);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn:active{transform:translateY(0)}
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),#ff78b9);
+      color:#fff;
+    }
+    .btn-secondary{
+      background:linear-gradient(135deg,var(--accent-2),#9a8dff);
+      color:#fff;
+    }
+    .btn-tertiary{
+      background:linear-gradient(135deg,var(--accent-3),#8be4ff);
+      color:#09111d;
+    }
+    .btn-dark{
+      background:rgba(255,255,255,.11);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .btn-success{
+      background:linear-gradient(135deg,var(--success),#78efaa);
+      color:#082114;
+    }
+    .btn-warning{
+      background:linear-gradient(135deg,var(--warning),#ffd67b);
+      color:#2b1e00;
+    }
+    .btn-danger{
+      background:linear-gradient(135deg,var(--danger),#ff8ea0);
+      color:#2d0910;
+    }
+    .btn.small{
+      padding:10px 14px;
+      border-radius:14px;
+      font-size:.92rem;
+    }
+    .btn.full{width:100%}
+
+    .cover-card{
+      position:relative;
+      overflow:hidden;
+      min-height:100%;
+      display:flex;
+      align-items:flex-end;
+      background:
+        linear-gradient(180deg, rgba(5,10,20,.1), rgba(5,10,20,.75)),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 30%),
+        radial-gradient(circle at 80% 25%, rgba(255,79,163,.32), transparent 22%),
+        radial-gradient(circle at 70% 70%, rgba(124,108,255,.28), transparent 28%),
+        radial-gradient(circle at 30% 70%, rgba(79,209,255,.22), transparent 24%),
+        linear-gradient(135deg,#1b1738,#131a31,#261636);
+    }
+
+    .floating-books{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .book-icon{
+      position:absolute;
+      width:74px;
+      height:98px;
+      border-radius:14px;
+      background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      transform:rotate(-10deg);
+      animation:drift 8s ease-in-out infinite;
+    }
+    .book-icon::before{
+      content:"";
+      position:absolute;
+      left:10px; top:12px;
+      width:10px; height:72px;
+      border-radius:8px;
+      background:rgba(255,255,255,.22);
+    }
+    .book-icon::after{
+      content:"";
+      position:absolute;
+      right:10px; top:16px;
+      width:36px; height:8px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      box-shadow:0 16px 0 rgba(255,255,255,.11),0 32px 0 rgba(255,255,255,.11);
+    }
+    .book-1{top:12%; left:10%; animation-delay:0s}
+    .book-2{top:20%; right:12%; transform:rotate(8deg); animation-delay:-1.4s}
+    .book-3{bottom:18%; left:14%; transform:rotate(16deg); animation-delay:-2.7s}
+    .book-4{bottom:12%; right:18%; transform:rotate(-16deg); animation-delay:-4.1s}
+    .book-5{top:44%; left:42%; transform:rotate(-4deg) scale(.95); animation-delay:-5.3s}
+
+    @keyframes drift{
+      0%,100%{transform:translateY(0) rotate(-10deg)}
+      50%{transform:translateY(-18px) rotate(-5deg)}
+    }
+
+    .cover-content{
+      position:relative;
+      z-index:2;
+      width:100%;
+      padding:28px;
+    }
+
+    .cover-title{
+      font-size:1.7rem;
+      font-weight:900;
+      margin:0 0 8px;
+    }
+
+    .cover-copy{
+      color:#e5e8ff;
+      line-height:1.7;
+      margin:0 0 16px;
+    }
+
+    .author-tags{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .tag{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.11);
+      border:1px solid rgba(255,255,255,.14);
+      font-size:.92rem;
+      font-weight:700;
+    }
+
+    .section-title{
+      font-size:1.5rem;
+      margin:0 0 8px;
+      font-weight:900;
+    }
+
+    .section-sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .category-grid{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      border-radius:22px;
+      padding:18px;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.09);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+      min-height:170px;
+    }
+    .category-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(255,255,255,.26);
+      background:rgba(255,255,255,.13);
+    }
+    .category-card.selected{
+      border-color:rgba(255,255,255,.45);
+      background:linear-gradient(135deg, rgba(255,79,163,.22), rgba(124,108,255,.20));
+      box-shadow:0 10px 24px rgba(0,0,0,.2);
+    }
+    .category-icon{
+      width:56px;
+      height:56px;
+      display:grid;
+      place-items:center;
+      font-size:1.4rem;
+      border-radius:18px;
+      background:rgba(255,255,255,.12);
+      margin-bottom:14px;
+    }
+    .category-title{
+      font-weight:900;
+      margin-bottom:8px;
+      font-size:1.08rem;
+    }
+    .category-desc{
+      color:var(--muted);
+      line-height:1.55;
+      font-size:.96rem;
+    }
+    .category-badge{
+      position:absolute;
+      top:14px;
+      right:14px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      font-size:.8rem;
+      font-weight:800;
+    }
+
+    .config-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .field label{
+      font-weight:800;
+      color:#fff;
+      font-size:.95rem;
+    }
+
+    .input, .textarea, .select{
+      width:100%;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      padding:14px 16px;
+      outline:none;
+      transition:border-color .18s ease, background .18s ease;
+    }
+    .input::placeholder, .textarea::placeholder{color:#d8dcff99}
+    .input:focus, .textarea:focus, .select:focus{
+      border-color:rgba(255,255,255,.35);
+      background:rgba(255,255,255,.11);
+    }
+    .textarea{min-height:110px; resize:vertical}
+    select option{color:#111}
+
+    .toggle-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .toggle-pill{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      min-width:200px;
+    }
+
+    .switch{
+      position:relative;
+      width:54px;
+      height:30px;
+      background:rgba(255,255,255,.16);
+      border-radius:999px;
+      cursor:pointer;
+      transition:background .18s ease;
+      flex-shrink:0;
+    }
+    .switch .knob{
+      position:absolute;
+      top:4px; left:4px;
+      width:22px; height:22px;
+      border-radius:50%;
+      background:#fff;
+      transition:left .18s ease;
+      box-shadow:0 4px 10px rgba(0,0,0,.18);
+    }
+    .switch.active{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+    .switch.active .knob{left:28px}
+
+    .setup-layout{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+    }
+
+    .mini-card-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .mini-card{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+    }
+
+    .mini-card h4{
+      margin:0 0 8px;
+      font-size:1rem;
+    }
+
+    .mini-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:.95rem;
+    }
+
+    .mode-tabs{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .tab{
+      padding:12px 16px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.08);
+      transition:.18s ease;
+    }
+    .tab.active{
+      background:linear-gradient(135deg, rgba(255,79,163,.28), rgba(124,108,255,.25));
+      border-color:rgba(255,255,255,.32);
+    }
+
+    .builder-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+
+    .answer-row{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:12px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+
+    .radio-wrap{
+      width:38px;height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      flex-shrink:0;
+    }
+
+    .radio-wrap input{
+      width:18px;height:18px;
+      accent-color:#ff4fa3;
+      cursor:pointer;
+    }
+
+    .question-bank{
+      max-height:520px;
+      overflow:auto;
+      padding-right:4px;
+    }
+    .question-bank::-webkit-scrollbar{width:10px}
+    .question-bank::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.16);
+      border-radius:999px;
+    }
+
+    .custom-item{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+      margin-bottom:14px;
+    }
+
+    .custom-item h4{
+      margin:0 0 10px;
+      font-size:1rem;
+      line-height:1.45;
+    }
+
+    .choice-list{
+      display:grid;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .choice-pill{
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.11);
+      color:#eef1ff;
+      font-size:.94rem;
+    }
+    .choice-pill.correct{
+      border-color:rgba(55,214,122,.5);
+      background:rgba(55,214,122,.12);
+    }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+
+    .status-bar{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .status-card{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .status-label{
+      color:var(--muted);
+      font-size:.9rem;
+      margin-bottom:4px;
+    }
+
+    .status-value{
+      font-size:1.4rem;
+      font-weight:900;
+    }
+
+    .progress-wrap{
+      margin-top:10px;
+    }
+
+    .progress-bar{
+      width:100%;
+      height:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.09);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+      transition:width .25s ease;
+    }
+
+    .game-layout{
+      display:grid;
+      grid-template-columns:1fr .42fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .question-card{
+      padding:24px;
+    }
+
+    .question-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .meta-chip{
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.13);
+      font-weight:800;
+      font-size:.9rem;
+    }
+
+    .question-text{
+      font-size:clamp(1.25rem,3vw,1.85rem);
+      line-height:1.4;
+      margin:12px 0 18px;
+      font-weight:900;
+    }
+
+    .answer-grid{
+      display:grid;
+      gap:14px;
+    }
+
+    .answer-btn{
+      position:relative;
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      width:100%;
+      text-align:left;
+      padding:16px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      cursor:pointer;
+      transition:transform .15s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+      box-shadow:0 10px 22px rgba(0,0,0,.15);
+    }
+    .answer-btn:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.11);
+      border-color:rgba(255,255,255,.24);
+    }
+    .answer-btn.disabled{
+      pointer-events:none;
+      opacity:.96;
+    }
+    .answer-letter{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      background:rgba(255,255,255,.11);
+      flex-shrink:0;
+    }
+    .answer-copy{
+      font-size:1rem;
+      line-height:1.55;
+      padding-top:4px;
+    }
+
+    .answer-btn.correct{
+      border-color:rgba(55,214,122,.55);
+      background:rgba(55,214,122,.14);
+    }
+    .answer-btn.wrong{
+      border-color:rgba(255,93,115,.55);
+      background:rgba(255,93,115,.14);
+    }
+
+    .side-panel{
+      padding:22px;
+      position:sticky;
+      top:24px;
+    }
+
+    .timer-ring-wrap{
+      display:grid;
+      place-items:center;
+      margin:4px 0 18px;
+    }
+
+    .timer-ring{
+      position:relative;
+      width:170px;
+      height:170px;
+    }
+
+    .timer-ring svg{
+      width:100%;
+      height:100%;
+      transform:rotate(-90deg);
+    }
+
+    .timer-ring .timer-center{
+      position:absolute;
+      inset:16px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      text-align:center;
+      padding:8px;
+    }
+
+    .timer-number{
+      font-size:2rem;
+      font-weight:900;
+      line-height:1;
+    }
+
+    .timer-label{
+      color:var(--muted);
+      margin-top:6px;
+      font-size:.9rem;
+    }
+
+    .side-list{
+      display:grid;
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .side-item{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:#eef1ff;
+    }
+
+    .feedback{
+      margin-top:18px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:#eef1ff;
+      min-height:56px;
+      display:flex;
+      align-items:center;
+      line-height:1.55;
+    }
+    .feedback.good{
+      background:rgba(55,214,122,.14);
+      border-color:rgba(55,214,122,.4);
+    }
+    .feedback.bad{
+      background:rgba(255,93,115,.14);
+      border-color:rgba(255,93,115,.4);
+    }
+    .feedback.time{
+      background:rgba(255,190,61,.14);
+      border-color:rgba(255,190,61,.4);
+    }
+
+    .results-layout{
+      display:grid;
+      grid-template-columns:1fr .95fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .results-score{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      margin:18px 0;
+    }
+
+    .score-box{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .score-box .big{
+      font-size:2rem;
+      font-weight:900;
+      line-height:1.1;
+      margin-top:4px;
+    }
+
+    .result-badge{
+      display:inline-flex;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:900;
+      margin:12px 0 2px;
+      background:linear-gradient(135deg, rgba(255,79,163,.28), rgba(124,108,255,.22));
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+    .review-list{
+      max-height:560px;
+      overflow:auto;
+      padding-right:4px;
+    }
+
+    .review-item{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+      margin-bottom:14px;
+    }
+
+    .review-item.correct{
+      border-color:rgba(55,214,122,.45);
+      background:rgba(55,214,122,.10);
+    }
+    .review-item.wrong{
+      border-color:rgba(255,93,115,.45);
+      background:rgba(255,93,115,.10);
+    }
+    .review-item.unanswered{
+      border-color:rgba(255,190,61,.45);
+      background:rgba(255,190,61,.10);
+    }
+
+    .review-q{
+      margin:0 0 10px;
+      font-weight:800;
+      line-height:1.55;
+    }
+
+    .review-meta{
+      display:grid;
+      gap:8px;
+      color:#eef1ff;
+      font-size:.95rem;
+    }
+
+    .top-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .home-fab{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:10;
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      padding:14px 18px;
+      font-weight:900;
+      color:#fff;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      box-shadow:0 16px 35px rgba(0,0,0,.35);
+    }
+
+    .small-note{
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.55;
+      margin-top:8px;
+    }
+
+    .footer-space{height:20px}
+
+    .divider{
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+      margin:18px 0;
+    }
+
+    .pulse{
+      animation:pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.03)}
+    }
+
+    .sparkles{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .sparkle{
+      position:absolute;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:rgba(255,255,255,.8);
+      box-shadow:0 0 14px rgba(255,255,255,.7);
+      animation:spark 4s linear infinite;
+    }
+    @keyframes spark{
+      from{transform:translateY(0) scale(.8); opacity:0}
+      15%{opacity:1}
+      to{transform:translateY(-160px) scale(1.3); opacity:0}
+    }
+
+    @media (max-width: 1100px){
+      .hero,
+      .setup-layout,
+      .game-layout,
+      .results-layout,
+      .builder-grid{
+        grid-template-columns:1fr;
+      }
+      .side-panel{position:relative; top:auto}
+      .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+
+    @media (max-width: 720px){
+      .app{padding:16px}
+      .hero-left,.hero-right,.panel,.question-card,.side-panel{padding:20px}
+      .category-grid,
+      .status-bar,
+      .results-score,
+      .config-grid,
+      .mini-card-grid{
+        grid-template-columns:1fr;
+      }
+      .btn-row,.toolbar,.top-actions,.mode-tabs{flex-direction:column; align-items:stretch}
+      .toggle-row{flex-direction:column; align-items:stretch}
+      .toggle-pill{width:100%}
+      .home-fab{
+        right:14px;
+        bottom:14px;
+        padding:12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HOME / START SCREEN -->
+    <section id="homeScreen" class="screen">
+      <div class="hero">
+        <div class="hero-left glass">
+          <div class="eyebrow">📚 Interactive Book Game Generator</div>
+          <h1 class="gradient-text">Romance, Drama, Action &amp; Paranormal Books Game Generator</h1>
+          <p class="subtitle">
+            Build and play a beautiful interactive book trivia game inspired by romance, drama, action, and paranormal reading vibes,
+            featuring built-in questions and a custom quiz builder with score tracking, timers, sound, and multiple play options.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-chip">50+ Built-In Questions</div>
+            <div class="stat-chip">Quick Start</div>
+            <div class="stat-chip">Custom Builder Mode</div>
+            <div class="stat-chip">Mobile Friendly</div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="quickStartBtn">⚡ Quick Start</button>
+            <button class="btn btn-secondary" id="goSetupBtn">🎮 Game Setup</button>
+            <button class="btn btn-tertiary" id="goBuilderBtn">🛠 Custom Builder</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <h2 class="section-title">Choose Your Book Game Style</h2>
+          <p class="section-sub">Pick one or more categories to customize your game experience before you play.</p>
+
+          <div class="category-grid" id="homeCategoryGrid">
+            <!-- category cards injected -->
+          </div>
+        </div>
+
+        <div class="hero-right glass cover-card">
+          <div class="floating-books">
+            <div class="book-icon book-1"></div>
+            <div class="book-icon book-2"></div>
+            <div class="book-icon book-3"></div>
+            <div class="book-icon book-4"></div>
+            <div class="book-icon book-5"></div>
+            <div class="sparkles">
+              <div class="sparkle" style="left:10%; bottom:20%; animation-delay:0s;"></div>
+              <div class="sparkle" style="left:25%; bottom:8%; animation-delay:1s;"></div>
+              <div class="sparkle" style="left:50%; bottom:16%; animation-delay:2s;"></div>
+              <div class="sparkle" style="left:70%; bottom:12%; animation-delay:1.5s;"></div>
+              <div class="sparkle" style="left:82%; bottom:20%; animation-delay:.6s;"></div>
+            </div>
+          </div>
+
+          <div class="cover-content">
+            <h3 class="cover-title">Bookish Game Night, But Make It Addictive</h3>
+            <p class="cover-copy">
+              Explore reader-themed questions inspired by romance tension, dramatic twists, high-stakes action,
+              and eerie paranormal storytelling energy. Includes category selection, difficulty filters, custom question building,
+              timed rounds, results review, and replay options.
+            </p>
+            <div class="author-tags">
+              <span class="tag">Jahquel J Vibes</span>
+              <span class="tag">RoseMarie Energy</span>
+              <span class="tag">Romance</span>
+              <span class="tag">Paranormal</span>
+              <span class="tag">Drama</span>
+              <span class="tag">Action</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-space"></div>
+    </section>
+
+    <!-- SETUP SCREEN -->
+    <section id="setupScreen" class="screen hidden">
+      <div class="setup-layout">
+        <div class="panel glass">
+          <div class="eyebrow">⚙️ Setup Your Game</div>
+          <h2 class="section-title">Create Your Built-In Book Quiz</h2>
+          <p class="section-sub">
+            Pick your categories, difficulty, number of questions, timer length, and sound settings. Then launch your quiz in one click.
+          </p>
+
+          <div class="field">
+            <label>Select Categories</label>
+            <div class="category-grid" id="setupCategoryGrid"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="config-grid">
+            <div class="field">
+              <label for="difficultySelect">Difficulty</label>
+              <select id="difficultySelect" class="select">
+                <option value="all">All Levels</option>
+                <option value="easy">Easy Only</option>
+                <option value="medium">Medium Only</option>
+                <option value="hard">Hard Only</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="questionCountSelect">Number of Questions</label>
+              <select id="questionCountSelect" class="select">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="timerSelect">Seconds Per Question</label>
+              <select id="timerSelect" class="select">
+                <option value="10">10 Seconds</option>
+                <option value="15" selected>15 Seconds</option>
+                <option value="20">20 Seconds</option>
+                <option value="30">30 Seconds</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="shuffleSelect">Question Order</label>
+              <select id="shuffleSelect" class="select">
+                <option value="yes" selected>Randomized</option>
+                <option value="no">Original Order</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="toggle-row">
+            <div class="toggle-pill">
+              <strong>Sound Effects</strong>
+              <div class="switch active" id="soundSwitch">
+                <div class="knob"></div>
+              </div>
+            </div>
+
+            <button class="btn btn-warning" id="randomizeSettingsBtn">🎲 Randomize Settings</button>
+            <button class="btn btn-dark" id="clearSelectionsBtn">🧹 Clear Selections</button>
+          </div>
+
+          <div class="top-actions">
+            <button class="btn btn-primary" id="startBuiltInGameBtn">▶ Start Built-In Game</button>
+            <button class="btn btn-secondary" id="setupQuickStartBtn">⚡ Quick Start</button>
+            <button class="btn btn-dark" id="setupToBuilderBtn">🛠 Go To Custom Builder</button>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <div class="eyebrow">✨ Game Preview</div>
+          <h2 class="section-title">What This Generator Includes</h2>
+          <p class="section-sub">Everything below is fully interactive and connected to the game engine.</p>
+
+          <div class="mini-card-grid">
+            <div class="mini-card">
+              <h4>📚 Built-In Game Mode</h4>
+              <p>Includes 50+ ready-to-play questions across Romance, Drama, Action, and Paranormal categories.</p>
+            </div>
+            <div class="mini-card">
+              <h4>🛠 Custom Builder Mode</h4>
+              <p>Add your own questions, four answer choices, select the correct answer, save, delete, and play your quiz.</p>
+            </div>
+            <div class="mini-card">
+              <h4>⏱ Timed Gameplay</h4>
+              <p>Every question can run on its own countdown timer with progress and sound feedback.</p>
+            </div>
+            <div class="mini-card">
+              <h4>🏆 Results + Review</h4>
+              <p>See score, accuracy, category summary, and a full review of right and wrong answers after every game.</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="mini-card">
+            <h4>Suggested Reader Energy</h4>
+            <p>
+              This experience is inspired by romance tension, character drama, fast-paced action, and paranormal mystery storytelling.
+              It is designed to feel like a real app with polished visuals, animated UI, and replay value.
+            </p>
+          </div>
+
+          <p class="small-note">
+            Tip: Select multiple categories to create a more varied reading-themed game experience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILDER SCREEN -->
+    <section id="builderScreen" class="screen hidden">
+      <div class="panel glass">
+        <div class="eyebrow">🛠 Custom Quiz Builder</div>
+        <h2 class="section-title">Build Your Own Book Game</h2>
+        <p class="section-sub">
+          Type your own question, add 4 answer choices, mark the correct answer, and save as many custom questions as you want.
+          Then launch your custom quiz and play it like a real game.
+        </p>
+
+        <div class="mode-tabs">
+          <div class="tab active" id="builderTabCreate">Create Questions</div>
+          <div class="tab" id="builderTabManage">Manage Question Bank</div>
+        </div>
+
+        <div id="builderCreateView">
+          <div class="builder-grid">
+            <div>
+              <div class="field">
+                <label for="customQuestionInput">Question</label>
+                <textarea id="customQuestionInput" class="textarea" placeholder="Type your custom book question here..."></textarea>
+              </div>
+
+              <div class="field">
+                <label for="customCategoryInput">Category Label</label>
+                <input id="customCategoryInput" class="input" type="text" placeholder="Example: Romance, Author Facts, Plot Twists, Paranormal" />
+              </div>
+
+              <div class="field">
+                <label for="customDifficultyInput">Difficulty</label>
+                <select id="customDifficultyInput" class="select">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="field">
+                <label>Answer Choices (Select the correct answer)</label>
+
+                <div class="answer-row">
+                  <div class="radio-wrap"><input type="radio" name="correctChoice" value="0" checked /></div>
+                  <input id="choice0" class="input" type="text" placeholder="Choice A" />
+                </div>
+
+                <div class="answer-row">
+                  <div class="radio-wrap"><input type="radio" name="correctChoice" value="1" /></div>
+                  <input id="choice1" class="input" type="text" placeholder="Choice B" />
+                </div>
+
+                <div class="answer-row">
+                  <div class="radio-wrap"><input type="radio" name="correctChoice" value="2" /></div>
+                  <input id="choice2" class="input" type="text" placeholder="Choice C" />
+                </div>
+
+                <div class="answer-row">
+                  <div class="radio-wrap"><input type="radio" name="correctChoice" value="3" /></div>
+                  <input id="choice3" class="input" type="text" placeholder="Choice D" />
+                </div>
+              </div>
+
+              <div class="top-actions">
+                <button class="btn btn-primary" id="saveCustomQuestionBtn">💾 Save Custom Question</button>
+                <button class="btn btn-dark" id="clearBuilderFormBtn">🧹 Clear Form</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="builderManageView" class="hidden">
+          <div class="toolbar">
+            <div>
+              <strong id="customQuestionCount">0</strong> custom question(s) saved
+            </div>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn btn-success small" id="playCustomQuizBtn">▶ Play Custom Quiz</button>
+              <button class="btn btn-danger small" id="deleteAllCustomQuestionsBtn">🗑 Delete All</button>
+            </div>
+          </div>
+
+          <div class="question-bank" id="customQuestionList"></div>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-secondary" id="builderPlayBtn">▶ Play Custom Quiz</button>
+          <button class="btn btn-dark" id="builderToSetupBtn">⚙️ Game Setup</button>
+          <button class="btn btn-dark" id="builderQuickStartBtn">⚡ Quick Start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen hidden">
+      <div class="toolbar">
+        <div class="eyebrow" id="gameModeLabel">🎮 Game In Progress</div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn btn-dark small" id="restartGameBtn">🔄 Restart</button>
+          <button class="btn btn-dark small" id="toggleSoundBtn">🔊 Sound: On</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-card">
+          <div class="status-label">Score</div>
+          <div class="status-value" id="scoreValue">0</div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="scoreFill"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-label">Progress</div>
+          <div class="status-value" id="progressValue">1 / 10</div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="questionProgressFill"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-label">Correct</div>
+          <div class="status-value" id="correctValue">0</div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="correctFill"></div></div>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div class="status-label">Category</div>
+          <div class="status-value" id="currentCategoryValue">—</div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill pulse" id="categoryPulse" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="question-card glass">
+          <div class="question-meta">
+            <span class="meta-chip" id="gameCategoryChip">Category</span>
+            <span class="meta-chip" id="gameDifficultyChip">Difficulty</span>
+            <span class="meta-chip" id="gameQuestionTypeChip">Multiple Choice</span>
+          </div>
+
+          <div class="question-text" id="questionText">Question goes here</div>
+
+          <div class="answer-grid" id="answersContainer"></div>
+
+          <div id="feedbackBox" class="feedback">Choose an answer before the timer runs out.</div>
+
+          <div class="top-actions">
+            <button class="btn btn-primary hidden" id="nextQuestionBtn">Next Question ➜</button>
+          </div>
+        </div>
+
+        <div class="side-panel glass">
+          <div class="timer-ring-wrap">
+            <div class="timer-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"></circle>
+                <circle id="timerProgressCircle" cx="60" cy="60" r="52" fill="none" stroke="url(#timerGradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+                <defs>
+                  <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ff4fa3"></stop>
+                    <stop offset="50%" stop-color="#7c6cff"></stop>
+                    <stop offset="100%" stop-color="#4fd1ff"></stop>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="timer-center">
+                <div>
+                  <div class="timer-number" id="timerNumber">15</div>
+                  <div class="timer-label">seconds left</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-list">
+            <div class="side-item">
+              <span>Game Mode</span>
+              <strong id="sideGameMode">Built-In</strong>
+            </div>
+            <div class="side-item">
+              <span>Total Questions</span>
+              <strong id="sideTotalQuestions">10</strong>
+            </div>
+            <div class="side-item">
+              <span>Wrong Answers</span>
+              <strong id="wrongValue">0</strong>
+            </div>
+            <div class="side-item">
+              <span>Timer Setting</span>
+              <strong id="timerSettingValue">15s</strong>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="small-note">
+            Answer quickly to keep your momentum high. Sound, score tracking, progress tracking, and result review are all active.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="screen hidden">
+      <div class="results-layout">
+        <div class="panel glass">
+          <div class="eyebrow">🏁 Results</div>
+          <h2 class="section-title">Your Book Game Results</h2>
+          <p class="section-sub" id="resultsSubtitle">
+            Here is your final performance summary and review.
+          </p>
+
+          <div class="result-badge" id="performanceBadge">Reader Status: Book Lover</div>
+
+          <div class="results-score">
+            <div class="score-box">
+              <div class="status-label">Final Score</div>
+              <div class="big" id="finalScoreValue">0</div>
+            </div>
+            <div class="score-box">
+              <div class="status-label">Accuracy</div>
+              <div class="big" id="accuracyValue">0%</div>
+            </div>
+            <div class="score-box">
+              <div class="status-label">Correct Answers</div>
+              <div class="big" id="finalCorrectValue">0</div>
+            </div>
+            <div class="score-box">
+              <div class="status-label">Wrong / Missed</div>
+              <div class="big" id="finalWrongValue">0</div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h4>Performance Summary</h4>
+            <p id="performanceSummaryText">
+              Summary will appear here.
+            </p>
+          </div>
+
+          <div class="top-actions">
+            <button class="btn btn-primary" id="playAgainBtn">▶ Play Again</button>
+            <button class="btn btn-secondary" id="resultsQuickStartBtn">⚡ Quick Start</button>
+            <button class="btn btn-dark" id="resultsToBuilderBtn">🛠 Custom Builder</button>
+          </div>
+        </div>
+
+        <div class="panel glass">
+          <div class="eyebrow">📝 Answer Review</div>
+          <h2 class="section-title">Question Breakdown</h2>
+          <p class="section-sub">Review your answers, the correct answers, and where you can improve.</p>
+
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <button class="home-fab" id="globalHomeBtn">🏠 Home</button>
+
+  <script>
+    /**************************************************************
+     * BOOK GAME GENERATOR
+     * Single-file HTML, CSS, and JavaScript app
+     **************************************************************/
+
+    const builtInQuestions = [
+      // ROMANCE - EASY
+      {
+        category: "Romance",
+        difficulty: "easy",
+        question: "Which element most strongly signals a romance story to readers?",
+        choices: ["A central love story", "A cooking contest", "A treasure map only", "A science lecture"],
+        answer: 0
+      },
+      {
+        category: "Romance",
+        difficulty: "easy",
+        question: "In romance fiction, what does 'slow burn' usually describe?",
+        choices: ["A house fire scene", "A relationship that develops gradually", "A fast breakup", "A short chapter style"],
+        answer: 1
+      },
+      {
+        category: "Romance",
+        difficulty: "easy",
+        question: "Which trope involves two characters pretending to be together?",
+        choices: ["Fake dating", "Time travel", "Treasure hunt", "Ghost haunting"],
+        answer: 0
+      },
+      {
+        category: "Romance",
+        difficulty: "easy",
+        question: "What is usually the emotional payoff in a romance novel?",
+        choices: ["A random cliffhanger with no answer", "The main couple reaching emotional resolution", "The weather changing", "A new city map"],
+        answer: 1
+      },
+      {
+        category: "Romance",
+        difficulty: "easy",
+        question: "Which setting can still work for a romance novel?",
+        choices: ["Only a castle", "Only a beach", "Almost any setting if the relationship is central", "Only outer space with no emotions"],
+        answer: 2
+      },
+
+      // ROMANCE - MEDIUM
+      {
+        category: "Romance",
+        difficulty: "medium",
+        question: "What does the 'enemies to lovers' trope rely on most?",
+        choices: ["Instant friendship", "Strong tension and shifting feelings", "No dialogue", "Only side characters"],
+        answer: 1
+      },
+      {
+        category: "Romance",
+        difficulty: "medium",
+        question: "Why do readers often enjoy high emotional stakes in romance books?",
+        choices: ["They make the relationship journey feel meaningful", "They remove all conflict", "They shorten the story", "They erase character growth"],
+        answer: 0
+      },
+      {
+        category: "Romance",
+        difficulty: "medium",
+        question: "Which choice best creates romantic tension?",
+        choices: ["Characters never interacting", "Characters wanting each other but facing obstacles", "No conflict at all", "A list of grocery items"],
+        answer: 1
+      },
+      {
+        category: "Romance",
+        difficulty: "medium",
+        question: "A romance with wealthy settings, luxury, and relationship drama often leans into what vibe?",
+        choices: ["Cozy farming manual", "High-glam emotional fantasy", "Weather report", "Historical textbook"],
+        answer: 1
+      },
+      {
+        category: "Romance",
+        difficulty: "medium",
+        question: "Which detail most deepens chemistry between two leads?",
+        choices: ["Shared emotional vulnerability", "One character never speaking", "Only chapter numbers", "A blank page"],
+        answer: 0
+      },
+
+      // ROMANCE - HARD
+      {
+        category: "Romance",
+        difficulty: "hard",
+        question: "In a well-structured romance, the external plot should primarily do what?",
+        choices: ["Distract from the relationship completely", "Pressure and reveal the emotional arc of the couple", "Replace both main characters", "Avoid any change"],
+        answer: 1
+      },
+      {
+        category: "Romance",
+        difficulty: "hard",
+        question: "Why is emotional consistency important in romance characterization?",
+        choices: ["It helps readers believe the relationship arc", "It makes the book shorter", "It removes all conflict scenes", "It prevents dialogue"],
+        answer: 0
+      },
+      {
+        category: "Romance",
+        difficulty: "hard",
+        question: "A romance that mixes obsession, desire, and danger without losing the love arc depends heavily on what balance?",
+        choices: ["Mood and emotional plausibility", "Recipe formatting", "Historical footnotes only", "No point of view"],
+        answer: 0
+      },
+
+      // DRAMA - EASY
+      {
+        category: "Drama",
+        difficulty: "easy",
+        question: "What usually drives a drama-heavy book forward?",
+        choices: ["Emotional conflict", "Only car chases", "A list of dates", "No relationships at all"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "easy",
+        question: "Which situation sounds most dramatic?",
+        choices: ["A calm library shelf", "A family secret coming to light", "A plain sandwich", "A weather app notification"],
+        answer: 1
+      },
+      {
+        category: "Drama",
+        difficulty: "easy",
+        question: "Drama in fiction often makes readers feel what?",
+        choices: ["Deep emotional investment", "Nothing at all", "Only hunger", "Confused about math"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "easy",
+        question: "A dramatic plot twist should ideally do what?",
+        choices: ["Come from nowhere with no setup", "Change the emotional direction of the story", "Remove all characters", "End the story immediately"],
+        answer: 1
+      },
+      {
+        category: "Drama",
+        difficulty: "easy",
+        question: "Which of these is a common drama theme?",
+        choices: ["Betrayal", "Only gardening tools", "Cloud shapes", "Silent pages"],
+        answer: 0
+      },
+
+      // DRAMA - MEDIUM
+      {
+        category: "Drama",
+        difficulty: "medium",
+        question: "Why are secrets powerful in dramatic fiction?",
+        choices: ["They create tension before the truth is revealed", "They remove conflict", "They make every scene funny", "They replace the ending"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "medium",
+        question: "What makes character-driven drama compelling?",
+        choices: ["Characters wanting things that clash with others", "No one making choices", "Only chapter titles", "The same scene repeated"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "medium",
+        question: "In a dramatic relationship story, what often hurts the most?",
+        choices: ["Miscommunication with emotional consequences", "A missing sock", "A map legend", "A chapter heading"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "medium",
+        question: "Which detail can raise tension in drama without action scenes?",
+        choices: ["Loaded dialogue and hidden motives", "Blank pages", "A grocery receipt", "Extra commas"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "medium",
+        question: "Why do readers enjoy messy emotional books?",
+        choices: ["Because complicated feelings feel human and gripping", "Because nothing happens", "Because they ignore character arcs", "Because they remove stakes"],
+        answer: 0
+      },
+
+      // DRAMA - HARD
+      {
+        category: "Drama",
+        difficulty: "hard",
+        question: "Which structural choice most strengthens a dramatic climax?",
+        choices: ["Paying off earlier emotional and relational tension", "Ignoring all previous scenes", "Changing the genre at random", "Removing the protagonist"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "hard",
+        question: "When readers describe a drama novel as 'intense,' they often mean what?",
+        choices: ["The emotional stakes feel personal and escalating", "The font is very large", "Every scene has cooking tips", "Nothing is resolved"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "hard",
+        question: "What separates melodrama from effective drama?",
+        choices: ["Grounded emotional logic beneath the conflict", "More page numbers", "Shorter character names", "A brighter cover only"],
+        answer: 0
+      },
+
+      // ACTION - EASY
+      {
+        category: "Action",
+        difficulty: "easy",
+        question: "What do action books usually emphasize?",
+        choices: ["Fast pacing and high stakes", "Long gardening notes", "Only scenery descriptions", "No danger at all"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "easy",
+        question: "Which scene sounds most action-packed?",
+        choices: ["A chase through a crowded city", "A nap in silence", "A blank hallway", "A recipe card"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "easy",
+        question: "Why do readers enjoy action sequences?",
+        choices: ["They create urgency and excitement", "They slow the story down completely", "They erase the plot", "They avoid decisions"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "easy",
+        question: "A strong action protagonist often needs what besides physical skill?",
+        choices: ["Motivation", "Only shoes", "A long grocery list", "No goal"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "easy",
+        question: "What helps action scenes feel clear rather than confusing?",
+        choices: ["Strong spatial detail and pacing", "No verbs", "Random dialogue only", "Skipping every consequence"],
+        answer: 0
+      },
+
+      // ACTION - MEDIUM
+      {
+        category: "Action",
+        difficulty: "medium",
+        question: "What should good action scenes still reveal about a character?",
+        choices: ["Their choices under pressure", "Their handwriting only", "Their shoe size only", "Nothing at all"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "medium",
+        question: "Why is pacing important in action books?",
+        choices: ["It controls excitement and tension", "It removes all conflict", "It keeps the chapters empty", "It avoids stakes"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "medium",
+        question: "A rescue mission plot usually works best when the main character has what?",
+        choices: ["A personal reason to care deeply", "No connection to the mission", "No obstacles at all", "Only side notes"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "medium",
+        question: "Which creates stronger action storytelling?",
+        choices: ["Action that changes the plot", "Random explosions with no effect", "Long silence in every chapter", "A title page only"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "medium",
+        question: "When danger rises from scene to scene, the story is increasing its what?",
+        choices: ["Stakes", "Margins", "Page color", "Subtitle length"],
+        answer: 0
+      },
+
+      // ACTION - HARD
+      {
+        category: "Action",
+        difficulty: "hard",
+        question: "What makes a final showdown satisfying in an action novel?",
+        choices: ["It resolves both the plot and the protagonist's core struggle", "It ignores the villain completely", "It removes all suspense", "It changes to a cookbook"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "hard",
+        question: "In action-driven fiction, consequences matter because they do what?",
+        choices: ["Make danger feel real and choices meaningful", "Shorten every scene", "Prevent conflict", "Replace character arcs"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "hard",
+        question: "Why do the best action books often still include emotional beats between set pieces?",
+        choices: ["Because emotion makes the danger matter more", "Because readers dislike plot", "Because nothing should happen", "Because tension should disappear"],
+        answer: 0
+      },
+
+      // PARANORMAL - EASY
+      {
+        category: "Paranormal",
+        difficulty: "easy",
+        question: "What makes a book paranormal rather than purely realistic?",
+        choices: ["Supernatural elements", "Only homework scenes", "No mystery at all", "A shopping list"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "easy",
+        question: "Which of these fits a paranormal story?",
+        choices: ["Ghosts, visions, or supernatural powers", "A normal office memo", "A plain bus ticket", "A blank notebook"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "easy",
+        question: "What feeling do paranormal books often try to create?",
+        choices: ["Mystery and eerie fascination", "Only boredom", "No tension", "A math lecture"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "easy",
+        question: "A haunted house in fiction is usually used to create what?",
+        choices: ["Atmosphere and suspense", "Cooking advice", "No setting", "A calm school test"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "easy",
+        question: "Why do readers enjoy paranormal romance?",
+        choices: ["It blends love with supernatural intrigue", "It removes all emotion", "It avoids tension", "It is only about weather"],
+        answer: 0
+      },
+
+      // PARANORMAL - MEDIUM
+      {
+        category: "Paranormal",
+        difficulty: "medium",
+        question: "What helps supernatural elements feel believable in a story?",
+        choices: ["Consistent internal rules", "Changing every rule every page", "No explanation at all ever", "Only chapter numbers"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "medium",
+        question: "A paranormal mystery becomes stronger when the supernatural element does what?",
+        choices: ["Connects directly to the main conflict", "Stays random and unrelated", "Disappears after one page", "Replaces all characters"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "medium",
+        question: "Which detail increases eerie tension most effectively?",
+        choices: ["Small strange signs before the full reveal", "Explaining everything immediately", "Removing all atmosphere", "Making everyone cheerful at once"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "medium",
+        question: "Why are secrets especially effective in paranormal books?",
+        choices: ["They merge mystery with fear of the unknown", "They eliminate suspense", "They stop the plot", "They remove all clues"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "medium",
+        question: "What often makes a supernatural love interest compelling?",
+        choices: ["Power mixed with emotional depth", "No personality", "Only a hat", "Never appearing in the story"],
+        answer: 0
+      },
+
+      // PARANORMAL - HARD
+      {
+        category: "Paranormal",
+        difficulty: "hard",
+        question: "What is one key challenge in writing paranormal fiction?",
+        choices: ["Balancing mystery with understandable rules", "Avoiding all setting details", "Using no conflict", "Removing all symbolism"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "hard",
+        question: "A paranormal climax is strongest when it resolves what?",
+        choices: ["Both the supernatural threat and the emotional stakes", "Only the weather", "Only chapter numbering", "Nothing introduced earlier"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "hard",
+        question: "Why can paranormal books feel especially addictive to readers?",
+        choices: ["They combine emotional pull with mystery and danger", "They avoid all suspense", "They remove all imagination", "They repeat the same page"],
+        answer: 0
+      },
+
+      // AUTHOR / STYLE / MIXED BONUS TO PUSH WELL OVER 50
+      {
+        category: "Romance",
+        difficulty: "medium",
+        question: "A romance-drama crossover usually works best when the relationship and emotional fallout do what?",
+        choices: ["Drive each other forward", "Stay completely unrelated", "Disappear halfway through", "Only happen in the title"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "hard",
+        question: "If an author is known for emotionally explosive characters, what will readers likely expect?",
+        choices: ["Tense confrontations and layered feelings", "Only scenery", "No dialogue", "No conflict"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "medium",
+        question: "A dramatic action-romance story is strongest when the danger affects what?",
+        choices: ["Both the plot and the relationship", "Only the chapter count", "Only the weather", "Nothing important"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "hard",
+        question: "Why do readers love supernatural tension paired with attraction?",
+        choices: ["It creates danger, desire, and uncertainty at once", "It removes mystery", "It lowers all stakes", "It prevents chemistry"],
+        answer: 0
+      },
+      {
+        category: "Romance",
+        difficulty: "easy",
+        question: "Which phrase best fits a romance reader mood?",
+        choices: ["Give me chemistry and emotional payoff", "Give me only spreadsheets", "Give me only index terms", "Give me no feelings at all"],
+        answer: 0
+      },
+      {
+        category: "Drama",
+        difficulty: "medium",
+        question: "What usually gives dramatic dialogue its punch?",
+        choices: ["Subtext and emotional tension", "Random punctuation only", "Long silence on every page", "No motive"],
+        answer: 0
+      },
+      {
+        category: "Action",
+        difficulty: "hard",
+        question: "What should every action-heavy plot avoid?",
+        choices: ["Excitement with no emotional consequence", "Characters making choices", "Clear pacing", "Meaningful stakes"],
+        answer: 0
+      },
+      {
+        category: "Paranormal",
+        difficulty: "easy",
+        question: "Which word best matches paranormal fiction energy?",
+        choices: ["Uncanny", "Ordinary", "Predictable", "Bland"],
+        answer: 0
+      }
+    ];
+
+    const categoryInfo = [
+      {
+        id: "Romance",
+        title: "Romance",
+        icon: "💘",
+        desc: "Love stories, chemistry, slow burns, emotional payoff, and relationship tension."
+      },
+      {
+        id: "Drama",
+        title: "Drama",
+        icon: "🎭",
+        desc: "Secrets, betrayal, emotional conflict, messy relationships, and major twists."
+      },
+      {
+        id: "Action",
+        title: "Action",
+        icon: "🔥",
+        desc: "Fast pacing, danger, rescue missions, intense stakes, and bold choices."
+      },
+      {
+        id: "Paranormal",
+        title: "Paranormal",
+        icon: "🔮",
+        desc: "Supernatural mystery, eerie atmosphere, haunting tension, and dark intrigue."
+      }
+    ];
+
+    let selectedCategories = new Set(["Romance", "Drama", "Action", "Paranormal"]);
+    let soundEnabled = true;
+    let customQuestions = [];
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let timerDuration = 15;
+    let timeLeft = 15;
+    let timerInterval = null;
+    let gameAnswered = false;
+    let currentMode = "built-in";
+    let currentSettings = {
+      difficulty: "all",
+      count: 10,
+      timer: 15,
+      shuffle: "yes"
+    };
+    let reviewData = [];
+
+    const screens = {
+      home: document.getElementById("homeScreen"),
+      setup: document.getElementById("setupScreen"),
+      builder: document.getElementById("builderScreen"),
+      game: document.getElementById("gameScreen"),
+      results: document.getElementById("resultsScreen")
+    };
+
+    const homeCategoryGrid = document.getElementById("homeCategoryGrid");
+    const setupCategoryGrid = document.getElementById("setupCategoryGrid");
+    const soundSwitch = document.getElementById("soundSwitch");
+
+    const difficultySelect = document.getElementById("difficultySelect");
+    const questionCountSelect = document.getElementById("questionCountSelect");
+    const timerSelect = document.getElementById("timerSelect");
+    const shuffleSelect = document.getElementById("shuffleSelect");
+
+    const gameModeLabel = document.getElementById("gameModeLabel");
+    const scoreValue = document.getElementById("scoreValue");
+    const progressValue = document.getElementById("progressValue");
+    const correctValue = document.getElementById("correctValue");
+    const wrongValue = document.getElementById("wrongValue");
+    const currentCategoryValue = document.getElementById("currentCategoryValue");
+    const sideGameMode = document.getElementById("sideGameMode");
+    const sideTotalQuestions = document.getElementById("sideTotalQuestions");
+    const timerSettingValue = document.getElementById("timerSettingValue");
+
+    const scoreFill = document.getElementById("scoreFill");
+    const questionProgressFill = document.getElementById("questionProgressFill");
+    const correctFill = document.getElementById("correctFill");
+
+    const gameCategoryChip = document.getElementById("gameCategoryChip");
+    const gameDifficultyChip = document.getElementById("gameDifficultyChip");
+    const questionText = document.getElementById("questionText");
+    const answersContainer = document.getElementById("answersContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const timerNumber = document.getElementById("timerNumber");
+    const timerProgressCircle = document.getElementById("timerProgressCircle");
+    const toggleSoundBtn = document.getElementById("toggleSoundBtn");
+
+    const finalScoreValue = document.getElementById("finalScoreValue");
+    const accuracyValue = document.getElementById("accuracyValue");
+    const finalCorrectValue = document.getElementById("finalCorrectValue");
+    const finalWrongValue = document.getElementById("finalWrongValue");
+    const performanceBadge = document.getElementById("performanceBadge");
+    const performanceSummaryText = document.getElementById("performanceSummaryText");
+    const reviewList = document.getElementById("reviewList");
+    const resultsSubtitle = document.getElementById("resultsSubtitle");
+
+    const builderTabCreate = document.getElementById("builderTabCreate");
+    const builderTabManage = document.getElementById("builderTabManage");
+    const builderCreateView = document.getElementById("builderCreateView");
+    const builderManageView = document.getElementById("builderManageView");
+    const customQuestionList = document.getElementById("customQuestionList");
+    const customQuestionCount = document.getElementById("customQuestionCount");
+
+    const customQuestionInput = document.getElementById("customQuestionInput");
+    const customCategoryInput = document.getElementById("customCategoryInput");
+    const customDifficultyInput = document.getElementById("customDifficultyInput");
+    const choiceInputs = [
+      document.getElementById("choice0"),
+      document.getElementById("choice1"),
+      document.getElementById("choice2"),
+      document.getElementById("choice3")
+    ];
+
+    function showScreen(name){
+      Object.values(screens).forEach(screen => screen.classList.add("hidden"));
+      screens[name].classList.remove("hidden");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function shuffleArray(arr){
+      const cloned = [...arr];
+      for(let i = cloned.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+      }
+      return cloned;
+    }
+
+    function capitalize(text){
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function renderCategoryCards(container, interactive = true){
+      container.innerHTML = "";
+      categoryInfo.forEach(cat => {
+        const count = builtInQuestions.filter(q => q.category === cat.id).length;
+        const card = document.createElement("div");
+        card.className = "category-card" + (selectedCategories.has(cat.id) ? " selected" : "");
+        card.innerHTML = `
+          <div class="category-badge">${count} Qs</div>
+          <div class="category-icon">${cat.icon}</div>
+          <div class="category-title">${cat.title}</div>
+          <div class="category-desc">${cat.desc}</div>
+        `;
+        if(interactive){
+          card.addEventListener("click", () => {
+            if(selectedCategories.has(cat.id)){
+              if(selectedCategories.size > 1){
+                selectedCategories.delete(cat.id);
+              }
+            } else {
+              selectedCategories.add(cat.id);
+            }
+            renderAllCategoryAreas();
+          });
+        }
+        container.appendChild(card);
+      });
+    }
+
+    function renderAllCategoryAreas(){
+      renderCategoryCards(homeCategoryGrid, true);
+      renderCategoryCards(setupCategoryGrid, true);
+    }
+
+    function updateSoundUI(){
+      soundSwitch.classList.toggle("active", soundEnabled);
+      toggleSoundBtn.textContent = soundEnabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+    }
+
+    function setBuilderTab(mode){
+      const create = mode === "create";
+      builderTabCreate.classList.toggle("active", create);
+      builderTabManage.classList.toggle("active", !create);
+      builderCreateView.classList.toggle("hidden", !create);
+      builderManageView.classList.toggle("hidden", create);
+    }
+
+    function getSelectedCorrectChoice(){
+      return Number(document.querySelector('input[name="correctChoice"]:checked').value);
+    }
+
+    function clearBuilderForm(){
+      customQuestionInput.value = "";
+      customCategoryInput.value = "";
+      customDifficultyInput.value = "medium";
+      choiceInputs.forEach(input => input.value = "");
+      document.querySelector('input[name="correctChoice"][value="0"]').checked = true;
+    }
+
+    function saveCustomQuestion(){
+      const question = customQuestionInput.value.trim();
+      const category = customCategoryInput.value.trim() || "Custom";
+      const difficulty = customDifficultyInput.value;
+      const choices = choiceInputs.map(input => input.value.trim());
+      const answer = getSelectedCorrectChoice();
+
+      if(!question){
+        alert("Please enter a question.");
+        return;
+      }
+
+      if(choices.some(choice => !choice)){
+        alert("Please fill in all 4 answer choices.");
+        return;
+      }
+
+      customQuestions.push({
+        category,
+        difficulty,
+        question,
+        choices,
+        answer
+      });
+
+      playSound("save");
+      clearBuilderForm();
+      renderCustomQuestionBank();
+      setBuilderTab("manage");
+    }
+
+    function deleteCustomQuestion(index){
+      customQuestions.splice(index, 1);
+      playSound("delete");
+      renderCustomQuestionBank();
+    }
+
+    function deleteAllCustomQuestions(){
+      if(customQuestions.length === 0){
+        alert("There are no custom questions to delete.");
+        return;
+      }
+      const confirmed = confirm("Delete all custom questions?");
+      if(!confirmed) return;
+      customQuestions = [];
+      renderCustomQuestionBank();
+      playSound("delete");
+    }
+
+    function renderCustomQuestionBank(){
+      customQuestionCount.textContent = customQuestions.length;
+      customQuestionList.innerHTML = "";
+
+      if(customQuestions.length === 0){
+        customQuestionList.innerHTML = `
+          <div class="custom-item">
+            <h4>No custom questions yet.</h4>
+            <div class="small-note">Use the Create Questions tab to add your own quiz content.</div>
+          </div>
+        `;
+        return;
+      }
+
+      customQuestions.forEach((q, index) => {
+        const item = document.createElement("div");
+        item.className = "custom-item";
+        item.innerHTML = `
+          <h4>${index + 1}. ${escapeHTML(q.question)}</h4>
+          <div class="small-note" style="margin-bottom:12px;">
+            Category: <strong>${escapeHTML(q.category)}</strong> • Difficulty: <strong>${capitalize(q.difficulty)}</strong>
+          </div>
+          <div class="choice-list">
+            ${q.choices.map((choice, i) => `
+              <div class="choice-pill ${i === q.answer ? "correct" : ""}">
+                ${String.fromCharCode(65 + i)}. ${escapeHTML(choice)} ${i === q.answer ? "✔" : ""}
+              </div>
+            `).join("")}
+          </div>
+          <button class="btn btn-danger small" data-delete-index="${index}">Delete This Question</button>
+        `;
+        customQuestionList.appendChild(item);
+      });
+
+      customQuestionList.querySelectorAll("[data-delete-index]").forEach(btn => {
+        btn.addEventListener("click", () => deleteCustomQuestion(Number(btn.dataset.deleteIndex)));
+      });
+    }
+
+    function escapeHTML(str){
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function randomizeSettings(){
+      const difficultyOptions = ["all", "easy", "medium", "hard"];
+      const countOptions = ["5", "10", "15", "20"];
+      const timerOptions = ["10", "15", "20", "30"];
+      const shuffleOptions = ["yes", "no"];
+
+      difficultySelect.value = difficultyOptions[Math.floor(Math.random() * difficultyOptions.length)];
+      questionCountSelect.value = countOptions[Math.floor(Math.random() * countOptions.length)];
+      timerSelect.value = timerOptions[Math.floor(Math.random() * timerOptions.length)];
+      shuffleSelect.value = shuffleOptions[Math.floor(Math.random() * shuffleOptions.length)];
+
+      selectedCategories = new Set(
+        categoryInfo
+          .filter(() => Math.random() > 0.35)
+          .map(c => c.id)
+      );
+      if(selectedCategories.size === 0){
+        selectedCategories.add(categoryInfo[Math.floor(Math.random() * categoryInfo.length)].id);
+      }
+
+      soundEnabled = Math.random() > 0.4;
+      updateSoundUI();
+      renderAllCategoryAreas();
+      playSound("save");
+    }
+
+    function clearSelections(){
+      selectedCategories = new Set(["Romance", "Drama", "Action", "Paranormal"]);
+      difficultySelect.value = "all";
+      questionCountSelect.value = "10";
+      timerSelect.value = "15";
+      shuffleSelect.value = "yes";
+      soundEnabled = true;
+      updateSoundUI();
+      renderAllCategoryAreas();
+    }
+
+    function prepareBuiltInQuestions(){
+      let pool = builtInQuestions.filter(q => selectedCategories.has(q.category));
+      const difficulty = difficultySelect.value;
+      const count = Number(questionCountSelect.value);
+      const timer = Number(timerSelect.value);
+      const shuffle = shuffleSelect.value;
+
+      if(difficulty !== "all"){
+        pool = pool.filter(q => q.difficulty === difficulty);
+      }
+
+      if(pool.length === 0){
+        alert("No questions match your current category and difficulty choices. Please adjust your settings.");
+        return null;
+      }
+
+      currentSettings = { difficulty, count, timer, shuffle };
+      timerDuration = timer;
+
+      const arranged = shuffle === "yes" ? shuffleArray(pool) : [...pool];
+      return arranged.slice(0, Math.min(count, arranged.length));
+    }
+
+    function prepareCustomQuestions(){
+      if(customQuestions.length === 0){
+        alert("You need to save at least one custom question first.");
+        return null;
+      }
+      currentSettings = { difficulty: "custom", count: customQuestions.length, timer: timerDuration, shuffle: "yes" };
+      return shuffleArray(customQuestions);
+    }
+
+    function startGame(mode, questions){
+      currentMode = mode;
+      currentQuestions = questions;
+      currentQuestionIndex = 0;
+      score = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      reviewData = [];
+      showScreen("game");
+      updateSoundUI();
+      renderGameStateLabels();
+      loadQuestion();
+    }
+
+    function renderGameStateLabels(){
+      const total = currentQuestions.length;
+      gameModeLabel.textContent = currentMode === "built-in" ? "🎮 Built-In Book Game" : "🛠 Custom Book Game";
+      sideGameMode.textContent = currentMode === "built-in" ? "Built-In" : "Custom";
+      sideTotalQuestions.textContent = total;
+      timerSettingValue.textContent = `${timerDuration}s`;
+      updateStatusBar();
+    }
+
+    function updateStatusBar(){
+      const total = currentQuestions.length || 1;
+      scoreValue.textContent = score;
+      correctValue.textContent = correctCount;
+      wrongValue.textContent = wrongCount;
+      progressValue.textContent = `${Math.min(currentQuestionIndex + 1, total)} / ${total}`;
+
+      const scorePercent = Math.min((score / (total * 10)) * 100, 100);
+      const progressPercent = (currentQuestionIndex / total) * 100;
+      const correctPercent = total ? (correctCount / total) * 100 : 0;
+
+      scoreFill.style.width = `${scorePercent}%`;
+      questionProgressFill.style.width = `${progressPercent}%`;
+      correctFill.style.width = `${correctPercent}%`;
+    }
+
+    function loadQuestion(){
+      clearInterval(timerInterval);
+      gameAnswered = false;
+      nextQuestionBtn.classList.add("hidden");
+
+      if(currentQuestionIndex >= currentQuestions.length){
+        finishGame();
+        return;
+      }
+
+      const q = currentQuestions[currentQuestionIndex];
+      currentCategoryValue.textContent = q.category;
+      gameCategoryChip.textContent = q.category;
+      gameDifficultyChip.textContent = q.difficulty ? capitalize(q.difficulty) : "Custom";
+      questionText.textContent = q.question;
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "Choose an answer before the timer runs out.";
+      answersContainer.innerHTML = "";
+
+      q.choices.forEach((choice, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.innerHTML = `
+          <div class="answer-letter">${String.fromCharCode(65 + index)}</div>
+          <div class="answer-copy">${escapeHTML(choice)}</div>
+        `;
+        btn.addEventListener("click", () => handleAnswer(index));
+        answersContainer.appendChild(btn);
+      });
+
+      timeLeft = timerDuration;
+      updateTimerUI();
+      updateStatusBar();
+      startTimer();
+    }
+
+    function startTimer(){
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+
+        if(timeLeft <= 5 && timeLeft > 0){
+          playSound("tick");
+        }
+
+        if(timeLeft <= 0){
+          clearInterval(timerInterval);
+          if(!gameAnswered){
+            handleTimeout();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI(){
+      timerNumber.textContent = timeLeft;
+      const circumference = 326.73;
+      const progress = (timeLeft / timerDuration);
+      const offset = circumference * (1 - progress);
+      timerProgressCircle.style.strokeDashoffset = offset;
+    }
+
+    function disableAnswerButtons(){
+      [...answersContainer.children].forEach(btn => btn.classList.add("disabled"));
+    }
+
+    function handleAnswer(selectedIndex){
+      if(gameAnswered) return;
+      gameAnswered = true;
+      clearInterval(timerInterval);
+
+      const q = currentQuestions[currentQuestionIndex];
+      const answerButtons = [...answersContainer.children];
+      disableAnswerButtons();
+
+      const isCorrect = selectedIndex === q.answer;
+
+      answerButtons.forEach((btn, index) => {
+        if(index === q.answer){
+          btn.classList.add("correct");
+        }
+        if(index === selectedIndex && !isCorrect){
+          btn.classList.add("wrong");
+        }
+      });
+
+      if(isCorrect){
+        score += 10;
+        correctCount++;
+        feedbackBox.className = "feedback good";
+        feedbackBox.textContent = "Correct! You got it right.";
+        playSound("correct");
+      } else {
+        wrongCount++;
+        feedbackBox.className = "feedback bad";
+        feedbackBox.textContent = `Not quite. The correct answer was ${String.fromCharCode(65 + q.answer)}. ${q.choices[q.answer]}`;
+        playSound("wrong");
+      }
+
+      reviewData.push({
+        question: q.question,
+        category: q.category,
+        difficulty: q.difficulty || "custom",
+        choices: q.choices,
+        correctAnswer: q.answer,
+        selectedAnswer: selectedIndex,
+        status: isCorrect ? "correct" : "wrong"
+      });
+
+      updateStatusBar();
+      nextQuestionBtn.classList.remove("hidden");
+    }
+
+    function handleTimeout(){
+      if(gameAnswered) return;
+      gameAnswered = true;
+      wrongCount++;
+      disableAnswerButtons();
+
+      const q = currentQuestions[currentQuestionIndex];
+      const answerButtons = [...answersContainer.children];
+      answerButtons[q.answer].classList.add("correct");
+
+      feedbackBox.className = "feedback time";
+      feedbackBox.textContent = `Time's up! The correct answer was ${String.fromCharCode(65 + q.answer)}. ${q.choices[q.answer]}`;
+      playSound("timeout");
+
+      reviewData.push({
+        question: q.question,
+        category: q.category,
+        difficulty: q.difficulty || "custom",
+        choices: q.choices,
+        correctAnswer: q.answer,
+        selectedAnswer: null,
+        status: "unanswered"
+      });
+
+      updateStatusBar();
+      nextQuestionBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion(){
+      currentQuestionIndex++;
+      updateStatusBar();
+      loadQuestion();
+    }
+
+    function finishGame(){
+      clearInterval(timerInterval);
+      showScreen("results");
+
+      const total = currentQuestions.length;
+      const accuracy = total ? Math.round((correctCount / total) * 100) : 0;
+      finalScoreValue.textContent = score;
+      accuracyValue.textContent = `${accuracy}%`;
+      finalCorrectValue.textContent = correctCount;
+      finalWrongValue.textContent = wrongCount;
+      resultsSubtitle.textContent = currentMode === "built-in"
+        ? "You completed the built-in book game. Review your performance below."
+        : "You completed your custom book game. Review your performance below.";
+
+      let badge = "Reader Status: Rising Reader";
+      let summary = "Good effort. You completed the quiz and built momentum with each question.";
+
+      if(accuracy >= 90){
+        badge = "Reader Status: Elite Book Boss";
+        summary = "Amazing work. You dominated this quiz with excellent accuracy and strong reader instincts.";
+      } else if(accuracy >= 75){
+        badge = "Reader Status: Plot Twist Pro";
+        summary = "Great job. You handled the twists, tension, and story logic really well.";
+      } else if(accuracy >= 60){
+        badge = "Reader Status: Book Vibes Specialist";
+        summary = "Nice run. You have a solid feel for these book categories and just need a little more polish.";
+      } else if(accuracy >= 40){
+        badge = "Reader Status: Curious Page Turner";
+        summary = "You are getting there. Your reading instincts are building, and another round could boost your score fast.";
+      }
+
+      performanceBadge.textContent = badge;
+      performanceSummaryText.textContent = summary;
+      renderReviewList();
+      playSound("finish");
+    }
+
+    function renderReviewList(){
+      reviewList.innerHTML = "";
+
+      if(reviewData.length === 0){
+        reviewList.innerHTML = `
+          <div class="review-item">
+            <p class="review-q">No review data available yet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      reviewData.forEach((item, index) => {
+        const wrap = document.createElement("div");
+        wrap.className = `review-item ${item.status}`;
+
+        let selectedText = "No answer selected";
+        if(item.selectedAnswer !== null){
+          selectedText = `${String.fromCharCode(65 + item.selectedAnswer)}. ${escapeHTML(item.choices[item.selectedAnswer])}`;
+        }
+
+        const correctText = `${String.fromCharCode(65 + item.correctAnswer)}. ${escapeHTML(item.choices[item.correctAnswer])}`;
+
+        wrap.innerHTML = `
+          <p class="review-q">${index + 1}. ${escapeHTML(item.question)}</p>
+          <div class="review-meta">
+            <div><strong>Category:</strong> ${escapeHTML(item.category)} • <strong>Difficulty:</strong> ${capitalize(item.difficulty)}</div>
+            <div><strong>Your Answer:</strong> ${selectedText}</div>
+            <div><strong>Correct Answer:</strong> ${correctText}</div>
+            <div><strong>Status:</strong> ${item.status === "correct" ? "Correct" : item.status === "wrong" ? "Wrong" : "Timed Out"}</div>
+          </div>
+        `;
+        reviewList.appendChild(wrap);
+      });
+    }
+
+    function quickStart(){
+      selectedCategories = new Set(["Romance", "Drama", "Action", "Paranormal"]);
+      difficultySelect.value = "all";
+      questionCountSelect.value = "10";
+      timerSelect.value = "15";
+      shuffleSelect.value = "yes";
+      timerDuration = 15;
+      soundEnabled = true;
+      updateSoundUI();
+      renderAllCategoryAreas();
+
+      const questions = prepareBuiltInQuestions();
+      if(questions){
+        startGame("built-in", questions);
+      }
+    }
+
+    function restartCurrentGame(){
+      clearInterval(timerInterval);
+      if(currentMode === "built-in"){
+        const questions = prepareBuiltInQuestions();
+        if(questions){
+          startGame("built-in", questions);
+        }
+      } else {
+        const questions = prepareCustomQuestions();
+        if(questions){
+          startGame("custom", questions);
+        }
+      }
+    }
+
+    function playAgain(){
+      if(currentMode === "built-in"){
+        const questions = prepareBuiltInQuestions();
+        if(questions){
+          startGame("built-in", questions);
+        }
+      } else {
+        const questions = prepareCustomQuestions();
+        if(questions){
+          startGame("custom", questions);
+        }
+      }
+    }
+
+    /**************************************************************
+     * SOUND ENGINE (Web Audio API)
+     **************************************************************/
+    let audioCtx = null;
+
+    function ensureAudioContext(){
+      if(!soundEnabled) return null;
+      if(!audioCtx){
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if(AudioContextClass){
+          audioCtx = new AudioContextClass();
+        }
+      }
+      return audioCtx;
+    }
+
+    function tone(freq = 440, duration = 0.08, type = "sine", volume = 0.03){
+      const ctx = ensureAudioContext();
+      if(!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.value = volume;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const now = ctx.currentTime;
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playSound(type){
+      if(!soundEnabled) return;
+
+      switch(type){
+        case "correct":
+          tone(660, 0.08, "triangle", 0.04);
+          setTimeout(() => tone(880, 0.12, "triangle", 0.04), 70);
+          break;
+        case "wrong":
+          tone(260, 0.12, "sawtooth", 0.04);
+          setTimeout(() => tone(180, 0.18, "sawtooth", 0.035), 70);
+          break;
+        case "tick":
+          tone(880, 0.03, "square", 0.018);
+          break;
+        case "timeout":
+          tone(300, 0.08, "square", 0.04);
+          setTimeout(() => tone(240, 0.12, "square", 0.03), 70);
+          break;
+        case "finish":
+          tone(523, 0.08, "triangle", 0.04);
+          setTimeout(() => tone(659, 0.08, "triangle", 0.04), 80);
+          setTimeout(() => tone(784, 0.16, "triangle", 0.04), 160);
+          break;
+        case "save":
+          tone(740, 0.06, "triangle", 0.035);
+          setTimeout(() => tone(988, 0.08, "triangle", 0.03), 60);
+          break;
+        case "delete":
+          tone(220, 0.08, "sawtooth", 0.03);
+          break;
+      }
+    }
+
+    /**************************************************************
+     * EVENT BINDINGS
+     **************************************************************/
+    document.getElementById("quickStartBtn").addEventListener("click", quickStart);
+    document.getElementById("setupQuickStartBtn").addEventListener("click", quickStart);
+    document.getElementById("resultsQuickStartBtn").addEventListener("click", quickStart);
+    document.getElementById("builderQuickStartBtn").addEventListener("click", quickStart);
+
+    document.getElementById("goSetupBtn").addEventListener("click", () => showScreen("setup"));
+    document.getElementById("goBuilderBtn").addEventListener("click", () => {
+      showScreen("builder");
+      setBuilderTab("create");
+    });
+
+    document.getElementById("setupToBuilderBtn").addEventListener("click", () => {
+      showScreen("builder");
+      setBuilderTab("create");
+    });
+
+    document.getElementById("builderToSetupBtn").addEventListener("click", () => showScreen("setup"));
+    document.getElementById("resultsToBuilderBtn").addEventListener("click", () => {
+      showScreen("builder");
+      setBuilderTab("manage");
+    });
+
+    document.getElementById("globalHomeBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      showScreen("home");
+    });
+
+    soundSwitch.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      updateSoundUI();
+      if(soundEnabled) playSound("save");
+    });
+
+    toggleSoundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      updateSoundUI();
+      if(soundEnabled) playSound("save");
+    });
+
+    document.getElementById("randomizeSettingsBtn").addEventListener("click", randomizeSettings);
+    document.getElementById("clearSelectionsBtn").addEventListener("click", clearSelections);
+
+    document.getElementById("startBuiltInGameBtn").addEventListener("click", () => {
+      timerDuration = Number(timerSelect.value);
+      const questions = prepareBuiltInQuestions();
+      if(questions){
+        startGame("built-in", questions);
+      }
+    });
+
+    builderTabCreate.addEventListener("click", () => setBuilderTab("create"));
+    builderTabManage.addEventListener("click", () => setBuilderTab("manage"));
+
+    document.getElementById("saveCustomQuestionBtn").addEventListener("click", saveCustomQuestion);
+    document.getElementById("clearBuilderFormBtn").addEventListener("click", clearBuilderForm);
+
+    document.getElementById("deleteAllCustomQuestionsBtn").addEventListener("click", deleteAllCustomQuestions);
+
+    function launchCustomGame(){
+      timerDuration = Number(timerSelect.value || 15);
+      const questions = prepareCustomQuestions();
+      if(questions){
+        startGame("custom", questions);
+      }
+    }
+
+    document.getElementById("playCustomQuizBtn").addEventListener("click", launchCustomGame);
+    document.getElementById("builderPlayBtn").addEventListener("click", launchCustomGame);
+
+    nextQuestionBtn.addEventListener("click", nextQuestion);
+    document.getElementById("restartGameBtn").addEventListener("click", restartCurrentGame);
+    document.getElementById("playAgainBtn").addEventListener("click", playAgain);
+
+    /**************************************************************
+     * INITIAL RENDER
+     **************************************************************/
+    renderAllCategoryAreas();
+    renderCustomQuestionBank();
+    updateSoundUI();
+    clearSelections();
+  </script>
+</body>
+</html>
+```
